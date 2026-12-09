@@ -13,26 +13,26 @@ function buscarIndice(produtos, id) {
 
 function cadastrarProduto(id, nome, quantidade) {
     if(!Number.isInteger(id) || id <= 0) {
-        console.log("O ID deve ser inteiro e positivo.");
+        console.log("O ID deve ser inteiro e positivo!!");
         return;
     }
-        const produto = {
+    const texto = fs.readFileSync(arquivo, "utf8");
+    const produtos = JSON.parse(texto);
+    if (buscarIndice(produtos, id) !== -1){
+    console.log("ID ja cadastrada.");
+    }
+    const produto = {
         id: id,
         nome: nome,
         quantidade: quantidade
-    };
+    }
+
     produtos.push(produto); // empurra as novas informações cadastradas no array
     const textoAtualizado = JSON.stringify(produtos, null, 2); //tradução durante a coversão
     fs.writeFileSync (arquivo, textoAtualizado); //gravação do arquivo
-    console.log("Produto salvo no arquivo.");
+    console.log("Produto salvo no arquivo!");
 }
 
-const texto = fs.readFileSync(arquivo, "utf8");
-const produtos = JSON.parse(texto);
-if (buscarIndice(produtos, id) !== -1){
-    console.log("ID ja cadastrada.");
-        return;
-}
 
 const id = Number(input("ID do produto: "));
 const nome = input("Nome do produto: ");
