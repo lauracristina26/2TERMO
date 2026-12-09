@@ -1,12 +1,12 @@
-const input = require ("prompt-sync")({sigint: true}); //importando a biblioteca
-const produtos = [ // criando objetos e armazendo dentro de uma variavel 
+const input = require ("prompt-sync")({sigint: true}); //importando a biblioteca, a diferença dele é a sigint: true, ele permite que termine o programa antes; se fosse false o usuario nao conseguiria terminar o programa sem preencher
+const produtos = [ // criando objetos no array e armazendo dentro de uma variavel 
     {id: 10, nome: "Agua", quantidade: 10},
     {id: 20, nome: "Suco", quantidade: 5}
 ]
 
 function buscarIndice(produtos, id) { //criando uma função e definindo um laço
     for (let i=0; i<produtos.length; i++) { 
-        if (produtos[i].id === id) { //se ele encontrar ele vai retornar === é igual
+        if (produtos[i].id === id) { //se ele encontrar ele vai retornar === é exatamente igual, o produto vai percorrer todo o array e vai adicionar um e um
             return i;
         }
     }
@@ -15,7 +15,7 @@ function buscarIndice(produtos, id) { //criando uma função e definindo um laç
 
 
 function cadastrarProduto (id, nome, quantidade) {
-    if (!Number.isInteger(id) || id <= 0) { // as barras retas servem para definir a função. Eu quero que esse OU esse. mas se fosse os dois validos seria &&
+    if (!Number.isInteger(id) || id <= 0) { // as barras retas servem para definir a função. Eu quero que esse OU esse. mas se fosse os dois validos seria && o ! é uma negativa, se for negativa ou menor que zero.
         console.log("O ID deve ser um numero inteiro positivo.");
         return
     }
@@ -31,8 +31,8 @@ function cadastrarProduto (id, nome, quantidade) {
     produtos.push(produto); //o push vai jogar o produto novo cadastro dentro do array
 } 
 
-function listarProduto() {
-    for (let i = 0; i<produtos.length; i++) {
+function listarProduto() { 
+    for (let i = 0; i<produtos.length; i++) { //indicie começa no zero, e dps determinar o comprimento da lista
         console.log("ID:", produtos[i].id, "-", produtos[i].nome, "- Quantidade:", produtos[i].quantidade);
     }
 }
@@ -40,5 +40,5 @@ function listarProduto() {
 const id = Number(input("ID do produto: ")); //fazendo interação com o usuario
 const nome = input("Nome do produto: ");
 const quantidade = Number(input("Quantidade: "));
-cadastrarProduto(id, nome, quantidade);
-listarProduto(); 
+cadastrarProduto(id, nome, quantidade); // vai pegar no script e mandar no banco de dados 
+listarProduto(); //vai chamar esta função
