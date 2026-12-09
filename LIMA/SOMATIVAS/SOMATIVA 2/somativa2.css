@@ -1,18 +1,18 @@
-:root {
-    /* Paleta de Cores */
+/* :root {
+     Paleta de Cores 
     --preto-azulado: #0B1426;
     --preto: #000;
     --azul: #111184;
     --rosa-claro: #FFB5C0;
     --branco: #FFFFFF;
     --rosa: #FF1493;
-    --roxo: #6D4AFF;
+    --roxo: #6D4AFF; */
 
-    /* Tipografia */
+    /* Tipografia 
     --fonte-principal:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     --fonte-texto: "Playfair Display", serif;
     --fonte-secundária: 'Times New Roman';
-}
+} /*
 
 * {
     text-decoration: none;
@@ -95,4 +95,555 @@ p {
     display: grid;
     justify-items: center;
     align-items: stretch;
+}
+
+/* Correção do css  */
+
+:root {
+    /* Paleta de Cores */
+    --preto-azulado: #0B1426;
+    --preto: #000000;
+    --azul: #111184;
+    --rosa-claro: #FFB5C0;
+    --branco: #FFFFFF;
+    --rosa: #FF1493;
+    --roxo: #6D4AFF;
+    --fundo-card: #131B2E;
+    --borda-card: rgba(255, 255, 255, 0.08);
+
+    /* Tipografia */
+    --fonte-principal: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    --fonte-texto: "Playfair Display", serif;
+    --fonte-secundária: 'Times New Roman', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--preto-azulado);
+    color: var(--branco);
+    font-family: var(--fonte-texto);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style-type: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ================= CABEÇALHO ================= */
+.filmeas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    font-family: var(--fonte-principal);
+    border-bottom: 1px solid var(--borda-card);
+}
+
+.filmeas > a p {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.titulo-nostalgia,
+.titulo-nostagia {
+    color: var(--branco);
+}
+
+.titulo-filme {
+    color: var(--rosa);
+}
+
+.filmeas-banner ul li {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.filmeas-banner a {
+    color: var(--branco);
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.filmeas-banner a:hover {
+    color: var(--rosa);
+}
+
+/* Destaque no último item do menu (Sobre) conforme wireframe */
+.filmeas-banner a:last-child {
+    border: 1px solid var(--rosa);
+    padding: 6px 18px;
+    border-radius: 20px;
+}
+
+/* ================= SEÇÃO INÍCIO (BANNER) ================= */
+.banner-inicio {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    column-gap: 60px;
+    padding: 80px 8%;
+    background: radial-gradient(circle at top right, rgba(109, 74, 255, 0.15), transparent 60%);
+}
+
+.banner-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.banner-conteudo p:first-child {
+    font-family: var(--fonte-principal);
+    color: var(--rosa-claro);
+    letter-spacing: 3px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.banner-conteudo h1 {
+    font-family: var(--fonte-principal);
+    font-size: 46px;
+    line-height: 1.1;
+    color: var(--branco);
+}
+
+.banner-conteudo p:nth-of-type(2) {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    max-width: 520px;
+}
+
+.banner-conteudo a {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: var(--rosa);
+    color: var(--branco);
+    font-family: var(--fonte-principal);
+    font-size: 15px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 28px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 12px 24px -6px rgba(255, 20, 147, 0.45);
+}
+
+.banner-conteudo a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px -6px rgba(255, 20, 147, 0.65);
+}
+
+.banner-imagem {
+    grid-column: 2;
+    grid-row: 1;
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 24px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.banner-imagem img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    filter: brightness(1.1);
+}
+
+.banner-inicio > figcaption {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    font-family: var(--fonte-secundária);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--rosa-claro);
+    margin-top: 10px;
+}
+
+/* ================= SEÇÃO CLÁSSICOS ================= */
+.classicos {
+    padding: 60px 8% 30px;
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.classicos-cabecalho p:first-child {
+    font-family: var(--fonte-principal);
+    color: var(--rosa);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.classicos-cabecalho h1 {
+    font-family: var(--fonte-principal);
+    font-size: 34px;
+    margin-bottom: 16px;
+}
+
+.classicos-cabecalho p:last-child {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+}
+
+.filmes-classicos {
+    padding: 20px 8% 80px;
+}
+
+.filmes-classicos ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.grid-filmes {
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 20px;
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.grid-filmes:hover {
+    transform: translateY(-6px);
+}
+
+.imagem-poetas img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.italic-frases {
+    font-family: var(--fonte-secundária);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--rosa-claro);
+    margin-bottom: 8px;
+}
+
+.grid-filmes p {
+    font-family: var(--fonte-principal);
+    font-size: 13px;
+    color: var(--roxo);
+    margin-bottom: 4px;
+}
+
+.grid-filmes h2 {
+    font-family: var(--fonte-principal);
+    font-size: 22px;
+    color: var(--branco);
+}
+
+/* ================= SEÇÃO HERÓIS ================= */
+.herois {
+    padding: 80px 8%;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.filmes-inspiradores {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.filmes-inspiradores p:first-child {
+    font-family: var(--fonte-principal);
+    color: var(--roxo);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.filmes-inspiradores h1 {
+    font-family: var(--fonte-principal);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.filmes-inspiradores p:last-child {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.herois ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.card-personagens {
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 20px;
+    padding: 18px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.card-personagens:hover {
+    transform: translateY(-6px);
+}
+
+.imagem-punk img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+}
+
+.imagem-punk figcaption {
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.herois-cores {
+    font-family: var(--fonte-principal);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rosa);
+    margin-top: auto;
+}
+
+.card-personagens h2 {
+    font-family: var(--fonte-principal);
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* ================= SEÇÃO HOJE (LAYOUT ALTERNADO) ================= */
+#hoje {
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+    align-items: center;
+}
+
+#hoje > header {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+#hoje > header p:first-child {
+    font-family: var(--fonte-principal);
+    color: var(--rosa-claro);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+#hoje > header h1 {
+    font-family: var(--fonte-principal);
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+#hoje > header p:last-child {
+    font-family: var(--fonte-principal);
+    color: var(--rosa);
+    font-size: 18px;
+}
+
+#hoje figure {
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+#hoje figure img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#hoje h2 {
+    font-family: var(--fonte-principal);
+    font-size: 28px;
+    color: var(--rosa);
+}
+
+#hoje h3 {
+    font-family: var(--fonte-principal);
+    font-size: 22px;
+    margin: 4px 0;
+}
+
+#hoje > p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* Item 01 (Matilda) - Coluna da Esquerda */
+#hoje figure:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+#hoje h2:nth-of-type(1)     { grid-column: 1; grid-row: 3; }
+#hoje h3:nth-of-type(1)     { grid-column: 1; grid-row: 4; }
+#hoje > p:nth-of-type(1)    { grid-column: 1; grid-row: 5; }
+
+/* Item 02 (Meninas Malvadas) - Coluna da Direita deslocada */
+#hoje figure:nth-of-type(2) { grid-column: 2; grid-row: 4 / 6; }
+#hoje h2:nth-of-type(2)     { grid-column: 2; grid-row: 6; }
+#hoje h3:nth-of-type(2)     { grid-column: 2; grid-row: 7; }
+#hoje > p:nth-of-type(2)    { grid-column: 2; grid-row: 8; }
+
+/* Item 03 (Kill Bill) - Coluna da Esquerda */
+#hoje figure:nth-of-type(3) { grid-column: 1; grid-row: 7 / 9; }
+#hoje h2:nth-of-type(3)     { grid-column: 1; grid-row: 9; }
+#hoje h3:nth-of-type(3)     { grid-column: 1; grid-row: 10; }
+#hoje > p:nth-of-type(3)    { grid-column: 1; grid-row: 11; }
+
+/* ================= SEÇÃO SOBRE (FAIXA DEGRADÊ) ================= */
+.sobre {
+    background: linear-gradient(90deg, var(--roxo) 0%, var(--rosa) 100%);
+    padding: 80px 8%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.fita-nunca {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.fita-nunca p:first-child {
+    font-family: var(--fonte-principal);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.fita-nunca h1 {
+    font-family: var(--fonte-principal);
+    font-size: 56px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.fita-nunca p:last-child {
+    font-size: 18px;
+    color: var(--branco);
+}
+
+/* ================= RODAPÉ ================= */
+footer {
+    background-color: var(--preto);
+    padding: 50px 8% 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid var(--borda-card);
+}
+
+footer > p:first-child {
+    font-family: var(--fonte-principal);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+footer nav ul {
+    display: flex;
+    gap: 24px;
+    font-family: var(--fonte-principal);
+    font-size: 15px;
+    color: var(--branco);
+}
+
+footer nav ul li {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+footer nav ul li:hover {
+    color: var(--rosa);
+}
+
+footer br {
+    display: none;
+}
+
+footer > p:nth-of-type(2) {
+    width: 100%;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    border-top: 1px solid var(--borda-card);
+    padding-top: 20px;
+}
+
+footer > p:last-child {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 900px) {
+    .banner-inicio,
+    .filmes-classicos ul,
+    .herois ul,
+    #hoje {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-imagem,
+    .banner-inicio > figcaption,
+    #hoje figure,
+    #hoje h2,
+    #hoje h3,
+    #hoje > p {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    .filmeas {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .filmeas-banner ul li {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
 }
